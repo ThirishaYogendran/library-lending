@@ -12,14 +12,18 @@ export interface Book {
 }
 
 // The fixed list of genres a book can have.
-export type Genre =
-  | 'Adventure'
-  | 'Children'
-  | 'Classic'
-  | 'Fantasy'
-  | 'Horror'
-  | 'Mystery'
-  | 'Science Fiction';
+// Written as an array first so the app can also show it in a dropdown.
+export const GENRES = [
+  'Adventure',
+  'Children',
+  'Classic',
+  'Fantasy',
+  'Horror',
+  'Mystery',
+  'Science Fiction',
+] as const;
+
+export type Genre = (typeof GENRES)[number];
 
 // The data a user fills in on the create/edit form.
 // The id is left out because the app creates it.

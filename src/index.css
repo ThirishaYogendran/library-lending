@@ -268,6 +268,68 @@ main:focus {
   margin: 0;
 }
 
+/* ---------- Form fields and the filter bar ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field label {
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: var(--space-2);
+  border: 1px solid #8a8580;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.filters {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.result-count {
+  color: var(--color-muted);
+  margin: 0 0 var(--space-3);
+}
+
+/* ---------- Pagination ---------- */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.button-secondary {
+  color: var(--color-primary-dark);
+  background: var(--color-surface);
+  border: 1px solid var(--color-primary);
+}
+
+.button-secondary:hover {
+  color: #fff;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-secondary:disabled:hover {
+  background: var(--color-surface);
+  color: var(--color-primary-dark);
+}
+
 /* ---------- Loading, error and empty messages ---------- */
 .loading {
   display: flex;
@@ -323,6 +385,11 @@ main:focus {
 
   .menu-toggle {
     display: none;
+  }
+
+  .filters {
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: end;
   }
 
   .nav-links,
