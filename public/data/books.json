@@ -1,0 +1,222 @@
+[
+  {
+    "id": 1,
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "isbn": "9781002082195",
+    "genre": "Classic",
+    "publishedYear": 1813,
+    "totalCopies": 4,
+    "availableCopies": 2,
+    "description": "Elizabeth Bennet navigates manners, marriage and first impressions in Regency England."
+  },
+  {
+    "id": 2,
+    "title": "Frankenstein",
+    "author": "Mary Shelley",
+    "isbn": "9781002161388",
+    "genre": "Science Fiction",
+    "publishedYear": 1818,
+    "totalCopies": 3,
+    "availableCopies": 3,
+    "description": "A young scientist creates life and must face the consequences of his ambition."
+  },
+  {
+    "id": 3,
+    "title": "Jane Eyre",
+    "author": "Charlotte Bronte",
+    "isbn": "9781002240571",
+    "genre": "Classic",
+    "publishedYear": 1847,
+    "totalCopies": 3,
+    "availableCopies": 1,
+    "description": "An orphaned governess finds independence, love and a dark secret at Thornfield Hall."
+  },
+  {
+    "id": 4,
+    "title": "Wuthering Heights",
+    "author": "Emily Bronte",
+    "isbn": "9781002319765",
+    "genre": "Classic",
+    "publishedYear": 1847,
+    "totalCopies": 2,
+    "availableCopies": 0,
+    "description": "A story of passion and revenge across two families on the Yorkshire moors."
+  },
+  {
+    "id": 5,
+    "title": "Moby-Dick",
+    "author": "Herman Melville",
+    "isbn": "9781002398951",
+    "genre": "Adventure",
+    "publishedYear": 1851,
+    "totalCopies": 2,
+    "availableCopies": 2,
+    "description": "Captain Ahab hunts the great white whale that took his leg."
+  },
+  {
+    "id": 6,
+    "title": "Great Expectations",
+    "author": "Charles Dickens",
+    "isbn": "9781002478141",
+    "genre": "Classic",
+    "publishedYear": 1861,
+    "totalCopies": 3,
+    "availableCopies": 2,
+    "description": "The orphan Pip rises in society and learns what truly matters."
+  },
+  {
+    "id": 7,
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "isbn": "9781002557334",
+    "genre": "Fantasy",
+    "publishedYear": 1865,
+    "totalCopies": 5,
+    "availableCopies": 4,
+    "description": "Alice falls down a rabbit hole into a world of strange and curious characters."
+  },
+  {
+    "id": 8,
+    "title": "Little Women",
+    "author": "Louisa May Alcott",
+    "isbn": "9781002636527",
+    "genre": "Classic",
+    "publishedYear": 1868,
+    "totalCopies": 4,
+    "availableCopies": 3,
+    "description": "Four sisters grow up together during and after the American Civil War."
+  },
+  {
+    "id": 9,
+    "title": "Twenty Thousand Leagues Under the Sea",
+    "author": "Jules Verne",
+    "isbn": "9781002715710",
+    "genre": "Science Fiction",
+    "publishedYear": 1870,
+    "totalCopies": 2,
+    "availableCopies": 1,
+    "description": "Professor Aronnax travels the oceans aboard Captain Nemo's submarine."
+  },
+  {
+    "id": 10,
+    "title": "Treasure Island",
+    "author": "Robert Louis Stevenson",
+    "isbn": "9781002794906",
+    "genre": "Adventure",
+    "publishedYear": 1883,
+    "totalCopies": 3,
+    "availableCopies": 3,
+    "description": "Young Jim Hawkins sails in search of buried pirate treasure."
+  },
+  {
+    "id": 11,
+    "title": "Adventures of Huckleberry Finn",
+    "author": "Mark Twain",
+    "isbn": "9781002874097",
+    "genre": "Adventure",
+    "publishedYear": 1884,
+    "totalCopies": 2,
+    "availableCopies": 1,
+    "description": "Huck and Jim travel down the Mississippi River on a raft."
+  },
+  {
+    "id": 12,
+    "title": "The Strange Case of Dr Jekyll and Mr Hyde",
+    "author": "Robert Louis Stevenson",
+    "isbn": "9781002953280",
+    "genre": "Mystery",
+    "publishedYear": 1886,
+    "totalCopies": 3,
+    "availableCopies": 2,
+    "description": "A London lawyer investigates the link between a respected doctor and a violent man."
+  },
+  {
+    "id": 13,
+    "title": "A Study in Scarlet",
+    "author": "Arthur Conan Doyle",
+    "isbn": "9781003032472",
+    "genre": "Mystery",
+    "publishedYear": 1887,
+    "totalCopies": 4,
+    "availableCopies": 4,
+    "description": "Sherlock Holmes and Dr Watson meet and solve their first case together."
+  },
+  {
+    "id": 14,
+    "title": "The Picture of Dorian Gray",
+    "author": "Oscar Wilde",
+    "isbn": "9781003111665",
+    "genre": "Classic",
+    "publishedYear": 1890,
+    "totalCopies": 2,
+    "availableCopies": 2,
+    "description": "A young man stays beautiful while his portrait shows the marks of his sins."
+  },
+  {
+    "id": 15,
+    "title": "The Time Machine",
+    "author": "H. G. Wells",
+    "isbn": "9781003190851",
+    "genre": "Science Fiction",
+    "publishedYear": 1895,
+    "totalCopies": 3,
+    "availableCopies": 1,
+    "description": "A Victorian inventor travels to the distant future of humanity."
+  },
+  {
+    "id": 16,
+    "title": "Dracula",
+    "author": "Bram Stoker",
+    "isbn": "9781003270041",
+    "genre": "Horror",
+    "publishedYear": 1897,
+    "totalCopies": 3,
+    "availableCopies": 0,
+    "description": "Jonathan Harker and his friends fight the vampire Count Dracula."
+  },
+  {
+    "id": 17,
+    "title": "The War of the Worlds",
+    "author": "H. G. Wells",
+    "isbn": "9781003349235",
+    "genre": "Science Fiction",
+    "publishedYear": 1898,
+    "totalCopies": 2,
+    "availableCopies": 2,
+    "description": "Martians invade southern England with deadly machines."
+  },
+  {
+    "id": 18,
+    "title": "The Hound of the Baskervilles",
+    "author": "Arthur Conan Doyle",
+    "isbn": "9781003428428",
+    "genre": "Mystery",
+    "publishedYear": 1902,
+    "totalCopies": 3,
+    "availableCopies": 2,
+    "description": "Holmes investigates a family curse and a giant hound on Dartmoor."
+  },
+  {
+    "id": 19,
+    "title": "The Secret Garden",
+    "author": "Frances Hodgson Burnett",
+    "isbn": "9781003507611",
+    "genre": "Children",
+    "publishedYear": 1911,
+    "totalCopies": 4,
+    "availableCopies": 3,
+    "description": "Mary Lennox brings a hidden garden, and her sickly cousin, back to life."
+  },
+  {
+    "id": 20,
+    "title": "The Wind in the Willows",
+    "author": "Kenneth Grahame",
+    "isbn": "9781003586807",
+    "genre": "Children",
+    "publishedYear": 1908,
+    "totalCopies": 3,
+    "availableCopies": 3,
+    "description": "Mole, Ratty, Badger and Toad share adventures along the riverbank."
+  }
+]
