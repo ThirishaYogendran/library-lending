@@ -71,7 +71,8 @@ a {
   flex-direction: column;
 }
 
-main {
+/* "main.container" beats ".container", so this top/bottom spacing is kept. */
+main.container {
   flex: 1;
   padding-top: var(--space-4);
   padding-bottom: var(--space-5);
@@ -187,6 +188,131 @@ main:focus {
 .hero p {
   color: var(--color-muted);
   max-width: 40rem;
+}
+
+/* ---------- Cards and the book grid ---------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+.card h2 {
+  font-size: 1.125rem;
+  margin: 0 0 var(--space-1);
+}
+
+/* One column on phones; as many 16rem-wide columns as fit on bigger screens. */
+.book-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-3);
+}
+
+.book-grid .card {
+  height: 100%;
+}
+
+.book-genre {
+  margin: 0 0 var(--space-1);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.book-author {
+  margin: 0 0 var(--space-2);
+  color: var(--color-muted);
+}
+
+.badge {
+  display: inline-block;
+  margin: 0;
+  padding: 0.125rem var(--space-2);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.badge-ok {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.badge-none {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.book-details {
+  max-width: 44rem;
+}
+
+.details-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-3);
+}
+
+.details-list dt {
+  font-weight: 600;
+}
+
+.details-list dd {
+  margin: 0;
+}
+
+/* ---------- Loading, error and empty messages ---------- */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-muted);
+}
+
+.spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.message {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+.message h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.message-error {
+  border-color: #b91c1c;
+  background: #fef2f2;
+}
+
+/* Respect people who ask their device for less movement. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
 }
 
 /* ---------- Larger screens (tablet and laptop) ---------- */
