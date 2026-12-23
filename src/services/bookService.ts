@@ -1,15 +1,16 @@
-import type { Book } from '../types/book.ts';
+import type { Book, BookFormData } from '../types/book.ts';
 import { BOOKS_URL, FAKE_DELAY_MS } from './config.ts';
 
 // The service layer: the only code that knows where book data comes from.
 // Pages and components call these functions and never use fetch() themselves.
+// Every function returns a Promise, like a real API would.
 
 // Waits for a short time, to behave like a real network request.
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // A copy of the books kept in memory after the first load.
-// Create, update and delete (added later) change this copy, so changes
-// are lost when the page is refreshed. The app tells the user this.
+// Create, update and delete change this copy only, so changes are lost
+// when the page is refreshed. The app tells the user this.
 let booksCache: Book[] | null = null;
 
 async function loadBooks(): Promise<Book[]> {
@@ -29,6 +30,16 @@ async function loadBooks(): Promise<Book[]> {
   return booksCache;
 }
 
+function findIndexOrThrow(books: Book[], id: number): number {
+  const index = books.findIndex((book) => book.id === id);
+  if (index === -1) {
+    throw new Error('We could not find a book with that id.');
+  }
+  return index;
+}
+
+// ---------- Read ----------
+
 export async function getBooks(): Promise<Book[]> {
   const books = await loadBooks();
   await wait(FAKE_DELAY_MS);
@@ -38,10 +49,43 @@ export async function getBooks(): Promise<Book[]> {
 export async function getBookById(id: number): Promise<Book> {
   const books = await loadBooks();
   await wait(FAKE_DELAY_MS);
+  return books[findIndexOrThrow(books, id)];
+}
 
-  const book = books.find((item) => item.id === id);
-  if (!book) {
-    throw new Error('We could not find a book with that id.');
-  }
-  return book;
+// ---------- Create ----------
+
+export async function createBook(data: BookFormData): Promise<Book> {
+  const books = await loadBooks();
+  await wait(FAKE_DELAY_MS);
+
+  // A real server would choose the id. Here we use the highest id + 1.
+  const nextId = books.reduce((max, book) => Math.max(max, book.id), 0) + 1;
+  const newBook: Book = { id: nextId, ...data };
+
+  booksCache = [...books, newBook];
+  return newBook;
+}
+
+// ---------- Update ----------
+
+export async function updateBook(id: number, data: BookFormData): Promise<Book> {
+  const books = await loadBooks();
+  await wait(FAKE_DELAY_MS);
+
+  const index = findIndexOrThrow(books, id);
+  const updatedBook: Book = { id, ...data };
+
+  // Build a new array instead of changing the old one.
+  booksCache = books.map((book, i) => (i === index ? updatedBook : book));
+  return updatedBook;
+}
+
+// ---------- Delete ----------
+
+export async function deleteBook(id: number): Promise<void> {
+  const books = await loadBooks();
+  await wait(FAKE_DELAY_MS);
+
+  findIndexOrThrow(books, id);
+  booksCache = books.filter((book) => book.id !== id);
 }

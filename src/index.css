@@ -301,6 +301,130 @@ textarea {
   margin: 0 0 var(--space-3);
 }
 
+/* ---------- Forms ---------- */
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.page-heading h1 {
+  margin: 0;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 44rem;
+}
+
+.form-row {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.field-hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* Errors use an icon-like prefix and text, not colour alone. */
+.field-error {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.field-error::before {
+  content: '⚠ ';
+}
+
+[aria-invalid='true'] {
+  border: 2px solid #b91c1c;
+}
+
+.button-danger {
+  background: #b91c1c;
+}
+
+.button-danger:hover {
+  background: #7f1d1d;
+}
+
+/* ---------- Confirm dialog ---------- */
+.dialog {
+  border: none;
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  max-width: min(28rem, calc(100vw - 2rem));
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.dialog h2 {
+  margin-top: 0;
+}
+
+/* ---------- Toast messages ---------- */
+.toast-area {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  left: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  color: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  pointer-events: auto;
+}
+
+.toast p {
+  margin: 0;
+}
+
+.toast-success {
+  background: #166534;
+}
+
+.toast-error {
+  background: #b91c1c;
+}
+
+.toast-close {
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
 /* ---------- Pagination ---------- */
 .pagination {
   display: flex;
@@ -390,6 +514,16 @@ textarea {
   .filters {
     grid-template-columns: 2fr 1fr 1fr;
     align-items: end;
+  }
+
+  .form-row {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+
+  .toast-area {
+    left: auto;
+    width: 24rem;
   }
 
   .nav-links,

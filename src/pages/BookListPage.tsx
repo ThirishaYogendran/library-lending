@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import BookCard from '../components/BookCard.tsx';
 import BookFilters from '../components/BookFilters.tsx';
 import EmptyState from '../components/EmptyState.tsx';
@@ -33,7 +34,12 @@ function BookListPage() {
   return (
     <>
       <title>Books · Library Lending</title>
-      <h1>Books</h1>
+      <div className="page-heading">
+        <h1>Books</h1>
+        <Link to="/books/new" className="button">
+          Add a book
+        </Link>
+      </div>
 
       {isPending && <LoadingSpinner label="Loading books…" />}
 
