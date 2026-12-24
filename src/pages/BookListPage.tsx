@@ -7,6 +7,7 @@ import ErrorMessage from '../components/ErrorMessage.tsx';
 import LoadingSpinner from '../components/LoadingSpinner.tsx';
 import Pagination from '../components/Pagination.tsx';
 import { useBooks } from '../hooks/useBooks.ts';
+import { useIsLoggedIn } from '../store/authStore.ts';
 import { filterBooks, paginate } from '../utils/filterBooks.ts';
 import type { BookFilters as Filters } from '../utils/filterBooks.ts';
 
@@ -18,6 +19,7 @@ const DEFAULT_FILTERS: Filters = { search: '', genre: 'All', sort: 'title' };
 // The filters and current page are local state: only this page uses them.
 function BookListPage() {
   const { data: books, isPending, isError, error, refetch } = useBooks();
+  const isLoggedIn = useIsLoggedIn();
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [page, setPage] = useState(1);
 
@@ -36,9 +38,11 @@ function BookListPage() {
       <title>Books · Library Lending</title>
       <div className="page-heading">
         <h1>Books</h1>
-        <Link to="/books/new" className="button">
-          Add a book
-        </Link>
+        {isLoggedIn && (
+          <Link to="/books/new" className="button">
+            Add a book
+          </Link>
+        )}
       </div>
 
       {isPending && <LoadingSpinner label="Loading books…" />}
