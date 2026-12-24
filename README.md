@@ -58,7 +58,7 @@ npm install
 - **Create** a book with a validated form.
 - **Edit** a book. The form opens already filled in with the book's current details.
 - **Delete** a book after confirming in a dialog.
-- **Borrow list**: add up to 5 available books, remove them, and confirm borrowing (demo only).
+- **Borrow list**: add up to 5 available books, remove them, and confirm borrowing. Confirming lowers each book's available copies by one. If any book has no copies left, nothing is borrowed.
 - Toast messages confirm each action (no `alert()` is used).
 
 **Login and protected pages**
@@ -161,14 +161,15 @@ src/
 
 The tests use **Vitest** with **React Testing Library** and run in **jsdom** (a browser simulated in Node). Run them with `npm test`.
 
-28 tests in 9 files:
+35 tests in 10 files:
 
 | File | What it checks |
 | --- | --- |
 | `utils/validateBook.test.ts` | Each book form rule and the conversion of form text into typed data |
 | `utils/validateLogin.test.ts` | Email and password rules |
 | `utils/filterBooks.test.ts` | Search, genre filter, sorting and pagination |
-| `services/bookService.test.ts` | Loading with a mocked `fetch`, server errors, and create, update and delete |
+| `services/bookService.test.ts` | Loading with a mocked `fetch`, server errors, create, update and delete, and borrowing (all or nothing) |
+| `store/authStore.test.ts` | Login with the demo account, wrong password, token saved in `sessionStorage`, logout and expiry |
 | `store/basketStore.test.ts` | Adding and removing books, no duplicates, and the 5-book limit |
 | `components/BookCard.test.tsx` | Title link, author and availability text |
 | `components/BookForm.test.tsx` | Error messages and disabled submit on an empty form, and correct data on a valid one |
@@ -191,7 +192,7 @@ The fake login token is kept in **`sessionStorage`** through Zustand's `persist`
 
 - No real back end or real login: data changes and the session last only for the current tab.
 - ISBNs are sample values and are checked for length only, not for a valid check digit.
-- Confirming a borrow list does not reduce the available copies.
+- Borrowed books cannot be returned yet, so available copies only go down (until the page is refreshed).
 
 ## Reflection
 
