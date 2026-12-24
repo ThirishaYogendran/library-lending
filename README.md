@@ -105,7 +105,7 @@ All pages share one layout (`AppLayout`) with the header, navigation and footer.
 | Form validation | ![Add book form showing validation errors](docs/screenshots/form-errors.png) |
 | Delete confirmation | ![Delete confirmation dialog](docs/screenshots/delete-dialog.png) |
 | Login | ![Login page](docs/screenshots/login.png) |
-| Borrow list | ![Borrow list page](docs/screenshots/basket.png) |
+| Borrow list | ![Borrow list page](docs/screenshots/bucket.png) |
 | Mobile view | ![Book list on a phone-sized screen](docs/screenshots/mobile.png) |
 
 ## JSON data structure
