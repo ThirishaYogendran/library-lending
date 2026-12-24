@@ -57,4 +57,18 @@ describe('bookService', () => {
     const { getBookById } = await loadService();
     await expect(getBookById(999)).rejects.toThrow('We could not find a book with that id.');
   });
+
+  it('borrowing lowers available copies by one', async () => {
+    const { borrowBooks, getBookById } = await loadService();
+    await borrowBooks([2, 3]);
+    expect((await getBookById(2)).availableCopies).toBe(1);
+    expect((await getBookById(3)).availableCopies).toBe(0);
+  });
+
+  it('borrows nothing if one book has no copies left', async () => {
+    const { borrowBooks, getBookById } = await loadService();
+    // Book 1 (Dracula) has 0 available copies in the test data.
+    await expect(borrowBooks([2, 1])).rejects.toThrow('"Dracula" has no copies left to borrow.');
+    expect((await getBookById(2)).availableCopies).toBe(2);
+  });
 });

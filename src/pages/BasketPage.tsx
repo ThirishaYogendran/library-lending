@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
+import AvailabilityBadge from '../components/AvailabilityBadge.tsx';
 import EmptyState from '../components/EmptyState.tsx';
 import ErrorMessage from '../components/ErrorMessage.tsx';
 import LoadingSpinner from '../components/LoadingSpinner.tsx';
-import { useBooks } from '../hooks/useBooks.ts';
+import { useBooks, useBorrowBooks } from '../hooks/useBooks.ts';
 import { MAX_BASKET_SIZE, useBasketStore } from '../store/basketStore.ts';
 import { useToastStore } from '../store/toastStore.ts';
 
@@ -15,14 +16,23 @@ function BasketPage() {
   const removeFromBasket = useBasketStore((state) => state.removeFromBasket);
   const clearBasket = useBasketStore((state) => state.clearBasket);
   const showToast = useToastStore((state) => state.showToast);
+  const borrowMutation = useBorrowBooks();
 
   const chosenBooks = books ? books.filter((book) => bookIds.includes(book.id)) : [];
 
   const handleConfirm = () => {
-    clearBasket();
-    showToast(
-      'success',
-      `Borrow request sent for ${chosenBooks.length} ${chosenBooks.length === 1 ? 'book' : 'books'} (demo only).`,
+    const count = chosenBooks.length;
+    borrowMutation.mutate(
+      chosenBooks.map((book) => book.id),
+      {
+        onSuccess: () => {
+          clearBasket();
+          showToast('success', `You borrowed ${count} ${count === 1 ? 'book' : 'books'}.`);
+        },
+        onError: (borrowError) => {
+          showToast('error', `Borrowing failed. ${borrowError.message}`);
+        },
+      },
     );
   };
 
@@ -54,6 +64,10 @@ function BasketPage() {
                     <Link to={`/books/${book.id}`}>{book.title}</Link>
                   </h2>
                   <p className="book-author">by {book.author}</p>
+                  <AvailabilityBadge
+                    available={book.availableCopies}
+                    total={book.totalCopies}
+                  />
                 </div>
                 <button
                   type="button"
@@ -67,8 +81,13 @@ function BasketPage() {
             ))}
           </ul>
           <div className="form-actions">
-            <button type="button" className="button" onClick={handleConfirm}>
-              Confirm borrowing
+            <button
+              type="button"
+              className="button"
+              onClick={handleConfirm}
+              disabled={borrowMutation.isPending}
+            >
+              {borrowMutation.isPending ? 'Borrowing…' : 'Confirm borrowing'}
             </button>
           </div>
         </>

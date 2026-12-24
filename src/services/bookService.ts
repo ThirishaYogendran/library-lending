@@ -89,3 +89,24 @@ export async function deleteBook(id: number): Promise<void> {
   findIndexOrThrow(books, id);
   booksCache = books.filter((book) => book.id !== id);
 }
+
+// ---------- Borrow ----------
+
+// Lends one copy of each chosen book by lowering its available copies.
+// It is "all or nothing": if any book has no copies left, nothing changes.
+export async function borrowBooks(ids: number[]): Promise<Book[]> {
+  const books = await loadBooks();
+  await wait(FAKE_DELAY_MS);
+
+  for (const id of ids) {
+    const book = books[findIndexOrThrow(books, id)];
+    if (book.availableCopies < 1) {
+      throw new Error(`"${book.title}" has no copies left to borrow.`);
+    }
+  }
+
+  booksCache = books.map((book) =>
+    ids.includes(book.id) ? { ...book, availableCopies: book.availableCopies - 1 } : book,
+  );
+  return booksCache.filter((book) => ids.includes(book.id));
+}

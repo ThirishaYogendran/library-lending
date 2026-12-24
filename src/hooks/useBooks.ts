@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
+  borrowBooks,
   createBook,
   deleteBook,
   getBookById,
@@ -62,5 +63,14 @@ export function useDeleteBook() {
       queryClient.removeQueries({ queryKey: bookKeys.detail(id) });
       return queryClient.invalidateQueries({ queryKey: bookKeys.all });
     },
+  });
+}
+
+// Borrows every book in the list. Invalidating refreshes the copy counts.
+export function useBorrowBooks() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (ids: number[]) => borrowBooks(ids),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: bookKeys.all }),
   });
 }
