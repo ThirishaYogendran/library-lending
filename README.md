@@ -101,7 +101,7 @@ All pages share one layout (`AppLayout`) with the header, navigation and footer.
 | --- | --- |
 | Home | ![Home page](docs/screenshots/home.png) |
 | Book list | ![Book list with search and filters](docs/screenshots/books.png) |
-| Book details | ![Book details page](docs/screenshots/book-details.png) |
+| Book details | ![Book details page](docs/screenshots/bookdetails.png) |
 | Form validation | ![Add book form showing validation errors](docs/screenshots/form-errors.png) |
 | Delete confirmation | ![Delete confirmation dialog](docs/screenshots/delete-dialog.png) |
 | Login | ![Login page](docs/screenshots/login.png) |
